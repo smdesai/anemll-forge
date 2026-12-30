@@ -1,0 +1,4 @@
+module CQwen4HybridEngine {
+    header "CQwen4HybridEngine.h"
+    export *
+}

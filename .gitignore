@@ -22,3 +22,5 @@ AGENTS.md
 **/xcshareddata/xcodecloud/
 LocalSigning.xcconfig
 LocalSecrets.xcconfig
+.build/
+.swiftpm/

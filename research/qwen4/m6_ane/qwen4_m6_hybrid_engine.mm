@@ -61,6 +61,7 @@ static inline id<MTLCommandBuffer> q4h_new_cb(id<MTLCommandQueue> queue) {
 // Mode 2 compiles & loads ONLY the bonded dual-ANE variant (~1.0x wired memory, full dual-ANE speed);
 // Mode 1 compiles & loads ONLY the non-bonded single-ANE variant (~1.0x wired memory, required on A19 Pro h18p);
 // Mode 0 loads BOTH bonded + non-bonded (~2.0x wired memory — never use!).
+#ifndef Q4H_DISABLE_EARLY_CONSTRUCTOR
 __attribute__((constructor))
 static void q4h_force_ane_bonded_mode2(void) {
     if (!getenv("MPSGRAPH_ANE_BONDED_COMPILE_MODE")) {
@@ -108,6 +109,7 @@ static void q4h_force_ane_bonded_mode2(void) {
         setenv("MPSGRAPH_ANE_BONDED_COMPILE_MODE", mode, 1);
     }
 }
+#endif
 
 static constexpr int Q4_D       = 2048;
 static constexpr int Q4_HC      = 4;
